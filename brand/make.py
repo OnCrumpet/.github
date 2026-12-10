@@ -230,6 +230,8 @@ REPOS = {
     "Crumpet-Fetch-Recipes": ("fetch", "Fetch recipes", ["How to get an app from its", "maker's own website."]),
     "Crumpet-Fetch-Run-Recipes": ("fetch", "Run recipes", ["What a Windows program needs", "to run on Linux."]),
     "Crumpet-Browser": ("browser", "Crumpet Browser", ["A web browser for the TV,", "driven by a remote."]),
+    "Crumpet-Browser-Web": ("browser", "Crumpet Browser", ["On the web: what it is,", "and where to get it."]),
+    "Crumpet-Browser-Profiles": ("browser", "Browser profiles", ["Small settings that make", "one website work on a TV."]),
 }
 
 

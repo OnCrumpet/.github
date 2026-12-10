@@ -54,6 +54,7 @@ under this name.
 |---|---|
 | [Crumpet-Fetch-Recipes](https://github.com/OnCrumpet/Crumpet-Fetch-Recipes) | How to get an app from its maker's own website. Add one, and every copy has it the next day. |
 | [Crumpet-Fetch-Run-Recipes](https://github.com/OnCrumpet/Crumpet-Fetch-Run-Recipes) | What a Windows program needs in order to run on Linux, and how well it does. |
+| [Crumpet-Browser-Profiles](https://github.com/OnCrumpet/Crumpet-Browser-Profiles) | Small settings files that make one website work well on a TV, and the list of verified sites. |
 | [Crumpet-Store-Language-Packs](https://github.com/OnCrumpet/Crumpet-Store-Language-Packs) | Mozilla's open translation models, for translating reviews on the device. |
 
 #### Taking part
