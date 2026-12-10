@@ -38,11 +38,11 @@ it. A Rust library, and the `crumpet-fetch` command.
 <td width="96" valign="top"><img src="https://raw.githubusercontent.com/OnCrumpet/.github/main/brand/icons/browser.png" width="80" alt="Crumpet Browser icon: a longboard coming out of a portal on a teal tile"></td>
 <td valign="top">
 
-### Crumpet Browser
+### [Crumpet Browser](https://github.com/OnCrumpet/Crumpet-Browser)
 
-A web browser for the TV, driven by a remote or a game controller. It is
-[Longboard](https://github.com/AndrewGBest/Longboard) today, and joins Crumpet
-under this name.
+A web browser for the TV, driven by a remote or a game controller, for any website.
+Known until now as Longboard, and taking Crumpet's name next.
+**[Download it](https://github.com/OnCrumpet/Crumpet-Browser/releases/latest)**
 
 </td>
 </tr>
