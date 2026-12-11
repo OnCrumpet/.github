@@ -3,9 +3,11 @@
 </p>
 
 Crumpet is a family of free programs for finding, installing and using software on
-every screen you own: a computer, a phone, a TV. They have no accounts, no servers of
+every screen you own: a computer, a phone, a TV. They have no account or server of
 their own and no tracking, and they say plainly how far each source of software can be
-trusted. All of it is free software under the GPL-3.0.
+trusted and what each asks of whom. The programs are free software under the GPL-3.0;
+the shared lists beside them are under CC0, and the translation models under Mozilla's
+MPL-2.0.
 
 <table>
 <tr>
@@ -59,7 +61,8 @@ Once known as Longboard.
 
 #### Taking part
 
-Questions and ideas go in each project's Discussions; problems in its Issues. Every
-project says how it is built and tested in its own `CONTRIBUTING.md`. Security problems
+Questions and ideas go in a program's Discussions; problems in its Issues. Each program
+says how it is built and tested in its own `CONTRIBUTING.md`; [what holds for all of
+them](https://github.com/OnCrumpet/.github/blob/main/CONTRIBUTING.md) is here. Security problems
 are reported privately, from the project's Security tab ([how](https://github.com/OnCrumpet/.github/blob/main/SECURITY.md)).
 Everyone taking part follows the [code of conduct](https://github.com/OnCrumpet/.github/blob/main/CODE_OF_CONDUCT.md).
