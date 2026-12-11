@@ -30,7 +30,7 @@ release pages. For Linux, Windows, macOS and Android, on a desktop, a phone or a
 The engine behind Crumpet Store, on its own so that **anyone can build a client of
 their own**. It knows the device it runs on, asks the stores, package managers and
 release pages what they have, decides which file fits, and installs, updates and removes
-it. A Rust library, and the `crumpet-fetch` command.
+it. Three Rust crates (finding, accounts, installing), and the `crumpet-fetch` command.
 
 </td>
 </tr>
@@ -41,7 +41,7 @@ it. A Rust library, and the `crumpet-fetch` command.
 ### [Crumpet Browser](https://github.com/OnCrumpet/Crumpet-Browser)
 
 A web browser for the TV, driven by a remote or a game controller, for any website.
-Known until now as Longboard, and taking Crumpet's name next.
+Once known as Longboard.
 **[Download it](https://github.com/OnCrumpet/Crumpet-Browser/releases/latest)**
 
 </td>
