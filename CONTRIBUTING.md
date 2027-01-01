@@ -13,9 +13,10 @@ them, and all there is for those without one.
 
 Crumpet Market, Crumpet Browser and the other programs are free software under the GNU
 General Public License, version 3. Crumpet Fetch, the engine they are built on, is under the
-MIT licence or the Apache License 2.0, whichever you choose. The shared lists (recipes, run
+MIT licence or the Apache License 2.0, whichever you choose. Crumpet OS is under the Apache
+License 2.0, but for a few parts that its `docs/LICENCES.md` names. The shared lists (recipes, run
 recipes, browser profiles) are given to the public domain under CC0, and the language packs
-are Mozilla's, under the MPL-2.0. The background music is under no open licence. What you contribute is shared under the licence of the
+are Mozilla's, under the MPL-2.0. Crumpet Market's background music is under no open licence. What you contribute is shared under the licence of the
 repository you contribute it to (its `LICENSE` file). The Crumpet name and pictures are
 not under these licences: see [TRADEMARKS.md](TRADEMARKS.md). Everyone taking part follows the
 [code of conduct](CODE_OF_CONDUCT.md).
