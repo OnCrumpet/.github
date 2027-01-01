@@ -50,6 +50,39 @@ Once known as Longboard.
 </tr>
 </table>
 
+## How it works
+
+**Every app** takes two things: something that finds and brings the app, and something that
+lets it run where it was not made to.
+
+| | What does it | What that is |
+|---|---|---|
+| **Transport** | [Crumpet Fetch](https://github.com/OnCrumpet/Crumpet-Fetch) | It knows your device, asks the stores, package managers and makers' own release pages what they have, picks the file that fits, and installs, updates and removes it. |
+| **Translation** | [Proton](https://github.com/ValveSoftware/Proton), by Valve | Runs Windows programs and games on Linux. Crumpet Market sets it up for you. |
+| | [Teacake](https://github.com/OnCrumpet/Teacake), ours | Opens Android apps on Linux, in an Android engine made by others. |
+
+An app made for your system comes first. Where one needs translating, its page says so, and what
+will not run is left out or shown with the reason. What can be had where, today:
+
+| On | Apps made for it | Apps made for another system |
+|---|---|---|
+| **Linux** | Yes | Windows, through Proton: most work, not all. Android, through Teacake: early, and off until you switch it on |
+| **Windows** | Yes | Not yet |
+| **macOS** | Yes | No |
+| **Android** | Yes | No |
+
+**Every screen** means an interface made for the one in front of you, not one stretched to fit.
+Crumpet Market has three, and each can do what the others can:
+
+| Screen | Made for |
+|---|---|
+| **Computer** | A mouse and a keyboard |
+| **Phone and tablet** | Touch, down to the narrowest phones |
+| **TV** | A remote: arrows, OK and Back are enough |
+
+Some of this has been tried more than the rest.
+[How ready is it](https://github.com/OnCrumpet/Crumpet-Market#how-ready-is-it) says what was tried on which system.
+
 #### On the way
 
 | | | |
