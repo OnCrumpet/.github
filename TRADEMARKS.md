@@ -4,7 +4,8 @@ The programs' code is free software, and the shared lists are public domain: eac
 repository's `LICENSE` says which. Those licences cover the code and the data. They do
 not cover the names and pictures people know the programs by:
 
-- the names **Crumpet**, **Crumpet Store**, **Crumpet Fetch** and **Crumpet Browser**;
+- the names **Crumpet**, **Crumpet Market** (once Crumpet Store), **Crumpet Fetch**, **Crumpet
+  Browser** and **Crumpet Games**;
 - the Ring C, the wordmark, and each program's icon, wherever a copy of them sits
   (in this repository's `brand/` folder, and inside each program's own repository and
   downloads).
@@ -17,7 +18,7 @@ what they have came from this project.
 ## What anyone may do, without asking
 
 - Say truthfully what something is or works with: "built on Crumpet Fetch", "a recipe
-  for Crumpet Store", "works in Crumpet Browser".
+  for Crumpet Market", "works in Crumpet Browser".
 - Show the icons unchanged when writing about the programs, linking to them, or
   listing them in a package repository or app catalogue that ships them as released.
 - Package and pass on the programs unchanged, under their names.
