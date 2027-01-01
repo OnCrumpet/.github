@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/OnCrumpet/.github/main/brand/banner.png" width="100%" alt="crumpet: software for every screen you own, found and installed the plain way. Market, Fetch and Browser.">
+  <img src="https://raw.githubusercontent.com/OnCrumpet/.github/main/brand/banner.png" width="100%" alt="crumpet. Every app. Every game. Every screen. Market, Fetch and Browser.">
 </p>
 
 Crumpet is a family of free programs for finding, installing and using software on
@@ -15,7 +15,7 @@ engine they are built on is under MIT or Apache-2.0, so that anyone can build on
 
 ### [Crumpet Market](https://github.com/OnCrumpet/Crumpet-Market)
 
-An app store that only shows what runs on your device. Every kind of app, free or paid,
+**Every app. Every screen.** An app store that only shows what runs on your device. Every kind of app, free or paid,
 open source or not, from GitHub, package managers, Steam, GOG, Flathub and developers'
 release pages. For Linux, Windows, macOS and Android, on a desktop, a phone or a TV.
 **[Download it](https://github.com/OnCrumpet/Crumpet-Market/releases/latest)** · [Website](https://oncrumpet.github.io/Crumpet-Market/) · once Crumpet Store, and Bilby before that
@@ -50,11 +50,44 @@ Once known as Longboard.
 </tr>
 </table>
 
+## How it works
+
+**Every app** takes two things: something that finds and brings the app, and something that
+lets it run where it was not made to.
+
+| | What does it | What that is |
+|---|---|---|
+| **Transport** | [Crumpet Fetch](https://github.com/OnCrumpet/Crumpet-Fetch) | It knows your device, asks the stores, package managers and makers' own release pages what they have, picks the file that fits, and installs, updates and removes it. |
+| **Translation** | [Proton](https://github.com/ValveSoftware/Proton), by Valve | Runs Windows programs and games on Linux. Crumpet Market sets it up for you. |
+| | [Teacake](https://github.com/OnCrumpet/Teacake), ours | Opens Android apps on Linux, in an Android engine made by others. |
+
+An app made for your system comes first. Where one needs translating, its page says so, and what
+will not run is left out or shown with the reason. What can be had where, today:
+
+| On | Apps made for it | Apps made for another system |
+|---|---|---|
+| **Linux** | Yes | Windows, through Proton: most work, not all. Android, through Teacake: early, and off until you switch it on |
+| **Windows** | Yes | Not yet |
+| **macOS** | Yes | No |
+| **Android** | Yes | No |
+
+**Every screen** means an interface made for the one in front of you, not one stretched to fit.
+Crumpet Market has three, and each can do what the others can:
+
+| Screen | Made for |
+|---|---|
+| **Computer** | A mouse and a keyboard |
+| **Phone and tablet** | Touch, down to the narrowest phones |
+| **TV** | A remote: arrows, OK and Back are enough |
+
+Some of this has been tried more than the rest.
+[How ready is it](https://github.com/OnCrumpet/Crumpet-Market#how-ready-is-it) says what was tried on which system.
+
 #### On the way
 
 | | | |
 |---|---|---|
-| [Crumpet Games](https://github.com/OnCrumpet/Crumpet-Games) | Every game you have in one library, and help choosing what to play. | Early. Nothing is released yet |
+| [Crumpet Games](https://github.com/OnCrumpet/Crumpet-Games) | **Every game. Every screen.** Every game you have in one library, and help choosing what to play. | Early. Nothing is released yet |
 | [Crumpet OS](https://github.com/OnCrumpet/Crumpet-OS) | An operating system for the TV, the phone and the desk, with the Crumpet apps already on it. | Early. Only tried in virtual machines: nothing to install yet |
 | [Teacake](https://github.com/OnCrumpet/Teacake) | Double-click an Android app on Linux and use it. | [Early releases](https://github.com/OnCrumpet/Teacake/releases), not ready for everyday use |
 
