@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/OnCrumpet/.github/main/brand/banner.png" width="100%" alt="crumpet: software for every screen you own, found and installed the plain way. Market, Fetch and Browser.">
+  <img src="https://raw.githubusercontent.com/OnCrumpet/.github/main/brand/banner.png" width="100%" alt="crumpet. Every app. Every game. Every screen. Market, Fetch and Browser.">
 </p>
 
 Crumpet is a family of free programs for finding, installing and using software on
@@ -15,7 +15,7 @@ engine they are built on is under MIT or Apache-2.0, so that anyone can build on
 
 ### [Crumpet Market](https://github.com/OnCrumpet/Crumpet-Market)
 
-An app store that only shows what runs on your device. Every kind of app, free or paid,
+**Every app. Every screen.** An app store that only shows what runs on your device. Every kind of app, free or paid,
 open source or not, from GitHub, package managers, Steam, GOG, Flathub and developers'
 release pages. For Linux, Windows, macOS and Android, on a desktop, a phone or a TV.
 **[Download it](https://github.com/OnCrumpet/Crumpet-Market/releases/latest)** · [Website](https://oncrumpet.github.io/Crumpet-Market/) · once Crumpet Store, and Bilby before that
@@ -54,7 +54,7 @@ Once known as Longboard.
 
 | | | |
 |---|---|---|
-| [Crumpet Games](https://github.com/OnCrumpet/Crumpet-Games) | Every game you have in one library, and help choosing what to play. | Early. Nothing is released yet |
+| [Crumpet Games](https://github.com/OnCrumpet/Crumpet-Games) | **Every game. Every screen.** Every game you have in one library, and help choosing what to play. | Early. Nothing is released yet |
 | [Crumpet OS](https://github.com/OnCrumpet/Crumpet-OS) | An operating system for the TV, the phone and the desk, with the Crumpet apps already on it. | Early. Only tried in virtual machines: nothing to install yet |
 | [Teacake](https://github.com/OnCrumpet/Teacake) | Double-click an Android app on Linux and use it. | [Early releases](https://github.com/OnCrumpet/Teacake/releases), not ready for everyday use |
 

@@ -190,8 +190,8 @@ def banner(bodies):
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400">'
         f'<rect width="1280" height="400" rx="28" fill="{SOFT}"/>'
         + lockup(72, 168, 104)
-        + text(76, 262, 30, "Software for every screen you own,", weight=500, spacing=0)
-        + text(76, 302, 30, "found and installed the plain way.", weight=500, spacing=0)
+        + text(76, 262, 30, "Every app. Every game.", weight=500, spacing=0)
+        + text(76, 302, 30, "Every screen.", weight=500, spacing=0)
         + tiles
         + "</svg>"
     )
@@ -232,7 +232,7 @@ def avatar():
 
 
 REPOS = {
-    "Crumpet-Market": ("store", "Crumpet Market", ["An app store that only shows", "what runs on your device."]),
+    "Crumpet-Market": ("store", "Crumpet Market", ["Every app. Every screen.", "Only what runs on your device."]),
     "Crumpet-Market-Language-Packs": ("store", "Language packs", ["Crumpet Market's translations", "of reviews, on the device."]),
     "Crumpet-Fetch": ("fetch", "Crumpet Fetch", ["Finds software for your device", "and installs it. Build on it."]),
     "Crumpet-Fetch-Recipes": ("fetch", "Fetch recipes", ["How to get an app from its", "maker's own website."]),
