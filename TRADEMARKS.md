@@ -43,7 +43,8 @@ licences allow it. This is only about what such a device may be called.
 | Anything else made from it | A name and icon of your own. "Based on Crumpet OS" in plain text is fine, as it is true |
 
 Additions are drivers, settings for your hardware, apps, languages, and your own wallpaper, colours and
-start-up picture.
+start-up picture. Your own key and address for updates count as additions too, and so does leaving out apps or
+firmware. Crumpet OS has no icon of its own yet: until then it is the words alone.
 
 **The five promises** of a device that says "Powered by Crumpet OS":
 
