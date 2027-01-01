@@ -8,7 +8,7 @@ matter. Reports are welcome and taken seriously.
 **Please do not open a public issue.** Use GitHub's private reporting instead:
 
 1. Go to the Security tab of the project the problem is in (for example
-   [Crumpet Store's](https://github.com/OnCrumpet/Crumpet-Store/security) or
+   [Crumpet Market's](https://github.com/OnCrumpet/Crumpet-Market/security) or
    [Crumpet Fetch's](https://github.com/OnCrumpet/Crumpet-Fetch/security)).
 2. Choose **Report a vulnerability**.
 3. Say what you found, how to reproduce it, and which version and system you used.

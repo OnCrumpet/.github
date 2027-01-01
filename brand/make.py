@@ -58,7 +58,7 @@ def longboard(d):
 
 
 APPS = {
-    "store": ("Crumpet Store", ("#4571c6", "#30539a", "#243e74"), cart),
+    "store": ("Crumpet Market", ("#4571c6", "#30539a", "#243e74"), cart),
     "fetch": ("Crumpet Fetch", ("#5d6b7c", "#475463", "#343e4a"), truck),
     "browser": ("Crumpet Browser", ("#09848f", "#066870", "#054e54"), longboard),
 }
@@ -181,7 +181,7 @@ def placed_icon(app, x, y, size, bodies):
 
 def banner(bodies):
     """The profile README's header: the lockup, what Crumpet is, and its apps."""
-    apps = [("store", "Store"), ("fetch", "Fetch"), ("browser", "Browser")]
+    apps = [("store", "Market"), ("fetch", "Fetch"), ("browser", "Browser")]
     tiles = "".join(
         placed_icon(app, 812 + i * 150, 128, 112, bodies) + text(868 + i * 150, 276, 22, name, weight=500, spacing=0, anchor="middle")
         for i, (app, name) in enumerate(apps)
@@ -210,6 +210,15 @@ def social(app, title, line, bodies):
     )
 
 
+def family(bodies):
+    """The family's own social preview (1280 x 640): the banner on a full ground."""
+    inner = banner(bodies).replace("<svg ", '<svg y="120" width="1280" height="400" ', 1)
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640">'
+        f'<rect width="1280" height="640" fill="{SOFT}"/>{inner}</svg>'
+    )
+
+
 def avatar():
     """The organisation's picture: the Ring C alone, with clear space of the ring's
     thickness (16.5 units) on every side."""
@@ -223,9 +232,8 @@ def avatar():
 
 
 REPOS = {
-    "Crumpet-Store": ("store", "Crumpet Store", ["An app store that only shows", "what runs on your device."]),
-    "Crumpet-Store-Web": ("store", "Crumpet Store", ["On the web: what the store", "knows, in a browser."]),
-    "Crumpet-Store-Language-Packs": ("store", "Language packs", ["Crumpet Store's translations", "of reviews, on the device."]),
+    "Crumpet-Market": ("store", "Crumpet Market", ["An app store that only shows", "what runs on your device."]),
+    "Crumpet-Market-Language-Packs": ("store", "Language packs", ["Crumpet Market's translations", "of reviews, on the device."]),
     "Crumpet-Fetch": ("fetch", "Crumpet Fetch", ["Finds software for your device", "and installs it. Build on it."]),
     "Crumpet-Fetch-Recipes": ("fetch", "Fetch recipes", ["How to get an app from its", "maker's own website."]),
     "Crumpet-Fetch-Run-Recipes": ("fetch", "Run recipes", ["What a Windows program needs", "to run on Linux."]),
@@ -256,6 +264,7 @@ def main():
         render(svg64(bodies[app]), out("icons", f"{app}.png"), 512)
         print("icon", app)
     render(banner(bodies), out("banner.png"), 2560, 800)
+    render(family(bodies), out("social", "Crumpet.png"), 1280, 640)
     for repo, (app, title, line) in REPOS.items():
         render(social(app, title, line, bodies), out("social", f"{repo}.png"), 1280, 640)
     print("done")
