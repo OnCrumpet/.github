@@ -7,11 +7,13 @@ a copy of what it uses, in a form it can read, written by `design.py`.
 |---|---|
 | Crumpet Browser | `src/chrome/chrome.html`, `src/shared/colours.ts`, Android's `colors.xml` |
 | Crumpet Remote | `page/remote.css`, `page/index.html`, `ui/Main.qml`, Android's `values.xml` |
-| Crumpet Market, Crumpet Games (Crumpet Kit) | not yet: their values are in the file as they were on 2 January 2027 |
-| Crumpet OS | not yet, the same |
+| Crumpet Market, Crumpet Games | `ui/theme.slint` in Crumpet Kit, which both are built with |
+| Crumpet OS | not yet: its values are in the file as they were on 2 January 2027 |
 | Teacake | none: only its icon's colours are here |
 
-So far the script writes colours only. Sizes, corners and speeds are in the file to be read by people.
+Crumpet Kit gets the sizes of text, the corners and the speeds as well. For the other apps those are in the file to be
+read by people. Kit's theme keeps the rest to itself, such as each source's
+colour and the TV's own colours.
 
 ## Changing a colour
 
@@ -20,7 +22,7 @@ So far the script writes colours only. Sizes, corners and speeds are in the file
 3. `python3 brand/design.py write browser ../Crumpet-Browser`, and the same for each app, then open a pull request there.
 
 An app never fetches anything from here. `python3 brand/design.py stale browser ../Crumpet-Browser` says whether its
-copy is the newest. An app's own test fails when somebody changed the copy by hand.
+copy is the newest. (The number in a copy's first mark is the version that last changed that copy.) An app's own test fails when somebody changed the copy by hand.
 
 ## How the file is made
 
@@ -31,9 +33,9 @@ copy is the newest. An app's own test fails when somebody changed the copy by ha
 
 ## What always holds
 
-- Words have 4.5 to 1 against what is behind them, and controls and the ring of focus 3 to 1. `design.py` refuses less
-  for the pairs it knows, which are in `pairs`. Add one there when an app lays a colour on a new ground. One is known to
-  be too faint still, and named in `TOO_FAINT`: the outline of Crumpet Remote's text boxes, 1.9 to 1.
+- Words have 4.5 to 1 against what is behind them, and controls and the ring of focus 3 to 1. In high contrast it is 7
+  to 1 for words and 4.5 to 1 for lines. `design.py` refuses less
+  for the pairs it knows, which are in `pairs`. Add one there when an app lays a colour on a new ground.
 - The accent is a flavour's `portal` with white words on light pages, and its `light` with dark words on dark ones.
   Crumpet OS lets the person choose an accent, and Crumpet Remote has the one that it starts with.
 - Apricot is for the logo, never for a button, a status or words.

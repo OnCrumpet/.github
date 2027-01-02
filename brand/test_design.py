@@ -54,21 +54,27 @@ class TheMaster(unittest.TestCase):
     def test_every_colour_that_an_app_gets_is_held_against_another(self):
         # What is laid on nothing that has to be told from it: lines that only divide, and what is left of a progress bar.
         only_drawn = {"colour.app.browser.line", "colour.app.browser.track"}
+        only_drawn |= {f"colour.look.{look}.stroke" for look in ("light", "dark", "games-light", "games-dark")}
         held = {name for pair in design.pairs(design.Design(MASTER)) for name in pair[:2]}
-        given = {design.BROWSER + n for n in design.BROWSER_ALL} | {design.REMOTE + n for n in design.REMOTE_ALL}
+        given = {design.BROWSER + n for n in design.BROWSER_ALL} | {design.REMOTE + n for n in design.REMOTE_ALL} | set(design.KIT.values())
         self.assertEqual(given - held, only_drawn)
 
-    def test_what_is_known_to_be_too_faint_is_taken_off_the_list_once_it_is_mended(self):
-        def seen(master):
-            master["colour"]["app"]["remote"]["edge"]["$value"]["hex"] = "#8d97a6"
+    def test_an_outline_that_cannot_be_seen_is_refused(self):
+        def faint(master):
+            master["colour"]["look"]["dark"]["edge"]["$value"]["hex"] = "#39415a"
 
-        self.assertEqual(len([f for f in faults(seen) if "take it out of TOO_FAINT" in f]), 2)
+        found = faults(faint)
+        for ground in ("app.remote.ground", "app.remote.surface", "app.remote.field"):
+            self.assertTrue(any(f"app.remote.edge on colour.{ground} is" in f for f in found), ground)
+        self.assertTrue(any("look.dark.edge on colour.look.dark.bg is" in f for f in found))
 
-    def test_what_is_known_to_be_too_faint_may_not_get_fainter(self):
-        def gone(master):
-            master["colour"]["app"]["remote"]["edge"]["$value"]["hex"] = "#12151d"
+    def test_high_contrast_has_to_be_high(self):
+        for role, hex_ in (("text-dim", "#909090"), ("stroke", "#707070"), ("edge", "#707070")):
 
-        self.assertEqual(len([f for f in faults(gone) if "remote.edge on" in f]), 2)
+            def low(master):
+                master["colour"]["look"]["contrast-dark"][role]["$value"]["hex"] = hex_
+
+            self.assertTrue(any(f"contrast-dark.{role} on" in f for f in faults(low)), role)
 
     def test_a_value_of_no_kind_or_of_another_is_refused(self):
         def no_kind(master):
@@ -174,6 +180,9 @@ class ACopy(unittest.TestCase):
                 if path == "page/index.html":
                     self.assertEqual(text, f'<meta name="theme-color" content="{d.value("colour.app.remote.ground")}">')
                     continue
+                if app == "kit":
+                    self.every_line_of_kits(d, text)
+                    continue
                 found = re.findall(patterns[path.rsplit(".")[-1]], text)
                 self.assertGreater(len(found), 2, path)
                 for name, hex_ in found:
@@ -184,6 +193,28 @@ class ACopy(unittest.TestCase):
                         plain = re.sub(r"([A-Z])", lambda m: "-" + m[1].lower(), name) if path.endswith(".ts") else name
                         own = f"colour.app.{app}.{re.sub(r'(?<=[a-z])(?=[0-9])', '-', plain)}"
                     self.assertEqual(hex_, d.value(own), (path, name))
+
+    def every_line_of_kits(self, d, text):
+        found = re.findall(r"(?m)^out property <(\w+)> ([\w-]+): (#\w{6}|\d+px|\d+ms);$", text)
+        self.assertEqual(len(found), len(text.splitlines()))
+        looks = sorted((look for look in MASTER["colour"]["look"] if not look.startswith("$")), key=len, reverse=True)
+        for kind, name, value in found:
+            look = next((look for look in looks if name.startswith(look + "-")), None)
+            if look:
+                self.assertEqual((kind, value), ("color", d.value(f"colour.look.{look}.{name[len(look) + 1:]}")), name)
+            else:
+                unit = {"length": "px", "duration": "ms"}[kind]
+                self.assertEqual(value, f"{d.value(name.replace('-', '.', 1))}{unit}", name)
+
+    def test_a_change_to_another_app_leaves_a_copy_as_it_is(self):
+        folder = self.folder("kit")
+        design.main(["write", "kit", folder])
+        newer = copy.deepcopy(MASTER)
+        newer["$extensions"][design.OURS]["version"] += 1
+        self.assertEqual(list(design.changed("kit", folder, design.Design(newer))), [])
+        newer["colour"]["look"]["dark"]["bg"]["$value"]["hex"] = "#000000"
+        ((_, text),) = design.changed("kit", folder, design.Design(newer))
+        self.assertIn(f"crumpet-design:begin {newer['$extensions'][design.OURS]['version']} ", text)
 
     def test_a_copy_changed_by_hand_is_not_the_newest(self):
         folder = self.folder("remote")
