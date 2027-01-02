@@ -1,0 +1,18 @@
+# The shared design: in order, readable, and its script does what it says.
+name: Design
+on:
+  push:
+    branches: [main]
+    paths: ['brand/design*', 'brand/test_design.py', '.github/workflows/design.yml']
+  pull_request:
+    paths: ['brand/design*', 'brand/test_design.py', '.github/workflows/design.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 brand/design.py check
+      - run: python3 brand/test_design.py

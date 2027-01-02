@@ -1,0 +1,317 @@
+{
+  "$description": "Crumpet's shared design: the one place where its colours, sizes and speeds are kept. design.py writes each app's copy. To change a colour, change its hex and run `python3 brand/design.py tidy`. An app's values that differ from the shared ones stand under colour.app, so that a difference can be seen.",
+  "$extensions": {
+    "io.github.oncrumpet": {
+      "version": 1,
+      "icons": {
+        "search": {"means": "Look for something", "kit": "search", "browser": "search", "os": "search"},
+        "check": {"means": "Done, chosen", "kit": "check", "browser": "check", "os": "check"},
+        "close": {"means": "Close, remove from view", "kit": "close", "browser": "close", "os": "close"},
+        "star": {"means": "A favourite", "kit": "star", "browser": "star"},
+        "warn": {"means": "Take care", "kit": "caution", "browser": "warn", "os": "warning"},
+        "info": {"means": "More about it", "browser": "info", "os": "info"},
+        "settings": {"means": "Settings", "browser": "settings", "os": "settings"},
+        "home": {"means": "Home", "browser": "home", "os": "home"},
+        "lock": {"means": "Locked", "browser": "lock", "os": "lock"},
+        "globe": {"means": "A website", "browser": "globe", "os": "globe"},
+        "folder": {"means": "A folder", "browser": "folder", "os": "folder"},
+        "power": {"means": "Turn off", "browser": "power", "os": "power"},
+        "remote": {"means": "A remote", "browser": "remote", "os": "remote"},
+        "plus": {"means": "Add, more", "browser": "plus", "os": "plus"},
+        "minus": {"means": "Less", "kit": "dash", "browser": "minus", "os": "minus"},
+        "trash": {"means": "Delete", "browser": "trash", "os": "bin"},
+        "update": {"means": "An update", "browser": "update", "os": "update"},
+        "sound": {"means": "Sound", "browser": "sound", "os": "sound"},
+        "mic": {"means": "Speak", "browser": "mic", "os": "microphone"},
+        "history": {"means": "Time, or what was before", "kit": "clock", "browser": "history", "os": "clock"},
+        "play": {"means": "Play", "kit": "play", "os": "play"},
+        "pause": {"means": "Pause", "kit": "pause", "os": "pause"}
+      }
+    }
+  },
+  "colour": {
+    "$type": "color",
+    "brand": {
+      "$description": "The logo and brand moments. Apricot is never a button, a status or words: it is only 1.9:1 on white.",
+      "apricot": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.651, 0.4196], "hex": "#ffa66b"}, "$description": "The Ring C and brand moments. Never a button, a status or words: only 1.9:1 on white."},
+      "apricot-dark": {"$value": {"colorSpace": "srgb", "components": [0.8784, 0.498, 0.2706], "hex": "#e07f45"}, "$description": "Hover and pressed on apricot."},
+      "toasted": {"$value": {"colorSpace": "srgb", "components": [0.851, 0.4667, 0.2431], "hex": "#d9773e"}, "$description": "Crumpet holes; also Crumpet OS's tile."},
+      "crumb-cream": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.8902, 0.7843], "hex": "#ffe3c8"}, "$description": "Soft backgrounds behind `charcoal` words."},
+      "charcoal": {"$value": {"colorSpace": "srgb", "components": [0.1765, 0.1765, 0.1765], "hex": "#2d2d2d"}, "$description": "The wordmark, and words on white or cream."},
+      "white": {"$value": {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff"}, "$description": "The object in every app icon."}
+    },
+    "flavour": {
+      "$description": "Each app's own colour in four steps. tile: behind the icon. portal: the accent on light pages, with white words. deep: the dark wall of the portal. light: the accent on dark pages, with near-black words.",
+      "market": {
+        "$description": "Blueberry",
+        "tile": {"$value": {"colorSpace": "srgb", "components": [0.2706, 0.4431, 0.7765], "hex": "#4571c6"}},
+        "portal": {"$value": {"colorSpace": "srgb", "components": [0.1882, 0.3255, 0.6039], "hex": "#30539a"}},
+        "deep": {"$value": {"colorSpace": "srgb", "components": [0.1412, 0.2431, 0.4549], "hex": "#243e74"}},
+        "light": {"$value": {"colorSpace": "srgb", "components": [0.5255, 0.6941, 1.0], "hex": "#86b1ff"}}
+      },
+      "games": {
+        "$description": "Jam",
+        "tile": {"$value": {"colorSpace": "srgb", "components": [0.8157, 0.2118, 0.2549], "hex": "#d03641"}},
+        "portal": {"$value": {"colorSpace": "srgb", "components": [0.6588, 0.1216, 0.2], "hex": "#a81f33"}},
+        "deep": {"$value": {"colorSpace": "srgb", "components": [0.4941, 0.0902, 0.149], "hex": "#7e1726"}},
+        "light": {"$value": {"colorSpace": "srgb", "components": [0.9765, 0.5608, 0.5176], "hex": "#f98f84"}}
+      },
+      "browser": {
+        "$description": "Sea salt",
+        "tile": {"$value": {"colorSpace": "srgb", "components": [0.0353, 0.5176, 0.5608], "hex": "#09848f"}},
+        "portal": {"$value": {"colorSpace": "srgb", "components": [0.0235, 0.4078, 0.4392], "hex": "#066870"}},
+        "deep": {"$value": {"colorSpace": "srgb", "components": [0.0196, 0.3059, 0.3294], "hex": "#054e54"}},
+        "light": {"$value": {"colorSpace": "srgb", "components": [0.3725, 0.8157, 0.8471], "hex": "#5fd0d8"}}
+      },
+      "os": {
+        "$description": "Toasted, provisional",
+        "tile": {"$value": {"colorSpace": "srgb", "components": [0.851, 0.4667, 0.2431], "hex": "#d9773e"}},
+        "portal": {"$value": {"colorSpace": "srgb", "components": [0.6941, 0.3608, 0.1686], "hex": "#b15c2b"}},
+        "deep": {"$value": {"colorSpace": "srgb", "components": [0.5294, 0.2667, 0.1294], "hex": "#874421"}},
+        "light": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.7725, 0.6039], "hex": "#ffc59a"}}
+      },
+      "fetch": {
+        "$description": "Earl Grey, provisional",
+        "tile": {"$value": {"colorSpace": "srgb", "components": [0.3647, 0.4196, 0.4863], "hex": "#5d6b7c"}},
+        "portal": {"$value": {"colorSpace": "srgb", "components": [0.2784, 0.3294, 0.3882], "hex": "#475463"}},
+        "deep": {"$value": {"colorSpace": "srgb", "components": [0.2039, 0.2431, 0.2902], "hex": "#343e4a"}},
+        "light": {"$value": {"colorSpace": "srgb", "components": [0.7059, 0.7647, 0.8392], "hex": "#b4c3d6"}}
+      },
+      "videos": {
+        "$description": "Plum",
+        "tile": {"$value": {"colorSpace": "srgb", "components": [0.5882, 0.3373, 0.6627], "hex": "#9656a9"}},
+        "portal": {"$value": {"colorSpace": "srgb", "components": [0.4549, 0.251, 0.5412], "hex": "#74408a"}},
+        "deep": {"$value": {"colorSpace": "srgb", "components": [0.3412, 0.1882, 0.4078], "hex": "#573068"}},
+        "light": {"$value": {"colorSpace": "srgb", "components": [0.8275, 0.5882, 0.902], "hex": "#d396e6"}}
+      },
+      "music": {
+        "$description": "Rhubarb",
+        "tile": {"$value": {"colorSpace": "srgb", "components": [0.7608, 0.1843, 0.4314], "hex": "#c22f6e"}},
+        "portal": {"$value": {"colorSpace": "srgb", "components": [0.5843, 0.1216, 0.3216], "hex": "#951f52"}},
+        "deep": {"$value": {"colorSpace": "srgb", "components": [0.4353, 0.0863, 0.2392], "hex": "#6f163d"}},
+        "light": {"$value": {"colorSpace": "srgb", "components": [0.949, 0.5451, 0.7216], "hex": "#f28bb8"}}
+      },
+      "books": {
+        "$description": "Gooseberry",
+        "tile": {"$value": {"colorSpace": "srgb", "components": [0.2275, 0.498, 0.2706], "hex": "#3a7f45"}},
+        "portal": {"$value": {"colorSpace": "srgb", "components": [0.1569, 0.3686, 0.1922], "hex": "#285e31"}},
+        "deep": {"$value": {"colorSpace": "srgb", "components": [0.1098, 0.2667, 0.1373], "hex": "#1c4423"}},
+        "light": {"$value": {"colorSpace": "srgb", "components": [0.5608, 0.8275, 0.6039], "hex": "#8fd39a"}}
+      }
+    },
+    "look": {
+      "light": {
+        "$description": "Light pages on desk and phone. The accent is Market's; another app puts its own flavour in its place.",
+        "bg": {"$value": {"colorSpace": "srgb", "components": [0.9569, 0.9608, 0.9725], "hex": "#f4f5f8"}, "$description": "The page itself."},
+        "surface": {"$value": {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff"}, "$description": "Cards, panels and plain buttons, on `bg`."},
+        "surface-2": {"$value": {"colorSpace": "srgb", "components": [0.9137, 0.9255, 0.949], "hex": "#e9ecf2"}, "$description": "Raised or hovered things, tracks of switches and progress bars."},
+        "stroke": {"$value": {"colorSpace": "srgb", "components": [0.851, 0.8667, 0.902], "hex": "#d9dde6"}, "$description": "Lines that divide and frame. Decoration only: too faint to mark a control."},
+        "edge": {"$value": {"colorSpace": "srgb", "components": [0.4784, 0.5059, 0.5804], "hex": "#7a8194"}, "$description": "Outline of anything to type in, choose or switch. At least 3:1 on `bg` and `surface`."},
+        "text": {"$value": {"colorSpace": "srgb", "components": [0.0824, 0.0941, 0.1294], "hex": "#151821"}, "$description": "Words on `bg`, `surface` and `surface-2`."},
+        "text-dim": {"$value": {"colorSpace": "srgb", "components": [0.2902, 0.3216, 0.3882], "hex": "#4a5263"}, "$description": "Quieter words: captions, hints, second lines. On `bg`, `surface` and `surface-2`."},
+        "accent": {"$value": "{colour.flavour.market.portal}", "$description": "The one thing a page is for: a filled main button, a switch that is on, progress. Crumpet Market's blueberry here; each app swaps in its own flavour (`portal` step on light, `light` step on dark)."},
+        "on-accent": {"$value": {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff"}, "$description": "Words and marks on `accent`."},
+        "ok": {"$value": {"colorSpace": "srgb", "components": [0.051, 0.3608, 0.2039], "hex": "#0d5c34"}, "$description": "Done, safe, up to date. Always with a word or a tick."},
+        "warn": {"$value": {"colorSpace": "srgb", "components": [0.451, 0.2745, 0.0], "hex": "#734600"}, "$description": "Something to know first. Always with a word or a sign."},
+        "bad": {"$value": {"colorSpace": "srgb", "components": [0.6784, 0.1333, 0.1333], "hex": "#ad2222"}, "$description": "Did not work, or cannot be undone. Always with a word or an outline, never red alone: jam is a red too."},
+        "focus": {"$value": {"colorSpace": "srgb", "components": [0.0824, 0.0941, 0.1294], "hex": "#151821"}, "$description": "The ring around what the keyboard or remote is on. Solid, never a tint of the flavour."}
+      },
+      "dark": {
+        "$description": "Dark pages on desk and phone.",
+        "bg": {"$value": {"colorSpace": "srgb", "components": [0.0549, 0.0627, 0.0784], "hex": "#0e1014"}},
+        "surface": {"$value": {"colorSpace": "srgb", "components": [0.0863, 0.098, 0.1255], "hex": "#161920"}},
+        "surface-2": {"$value": {"colorSpace": "srgb", "components": [0.1176, 0.1333, 0.1686], "hex": "#1e222b"}},
+        "stroke": {"$value": {"colorSpace": "srgb", "components": [0.1569, 0.1765, 0.2196], "hex": "#282d38"}},
+        "edge": {"$value": {"colorSpace": "srgb", "components": [0.4314, 0.4627, 0.5373], "hex": "#6e7689"}},
+        "text": {"$value": {"colorSpace": "srgb", "components": [0.9255, 0.9333, 0.9529], "hex": "#eceef3"}},
+        "text-dim": {"$value": {"colorSpace": "srgb", "components": [0.5961, 0.6314, 0.702], "hex": "#98a1b3"}},
+        "accent": {"$value": "{colour.flavour.market.light}"},
+        "on-accent": {"$value": {"colorSpace": "srgb", "components": [0.0392, 0.0627, 0.1333], "hex": "#0a1022"}},
+        "ok": {"$value": {"colorSpace": "srgb", "components": [0.3843, 0.8392, 0.6275], "hex": "#62d6a0"}},
+        "warn": {"$value": {"colorSpace": "srgb", "components": [0.949, 0.7412, 0.4196], "hex": "#f2bd6b"}},
+        "bad": {"$value": {"colorSpace": "srgb", "components": [0.9529, 0.5059, 0.5059], "hex": "#f38181"}},
+        "focus": {"$value": {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff"}}
+      },
+      "contrast-light": {
+        "$description": "Light pages for someone who asked the system for high contrast.",
+        "bg": {"$value": {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff"}},
+        "surface": {"$value": {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff"}},
+        "surface-2": {"$value": {"colorSpace": "srgb", "components": [0.9216, 0.9216, 0.9216], "hex": "#ebebeb"}},
+        "stroke": {"$value": {"colorSpace": "srgb", "components": [0.4, 0.4, 0.4], "hex": "#666666"}},
+        "edge": {"$value": {"colorSpace": "srgb", "components": [0.4, 0.4, 0.4], "hex": "#666666"}},
+        "text": {"$value": {"colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "hex": "#000000"}},
+        "text-dim": {"$value": {"colorSpace": "srgb", "components": [0.2, 0.2, 0.2], "hex": "#333333"}},
+        "accent": {"$value": {"colorSpace": "srgb", "components": [0.0431, 0.2275, 0.5608], "hex": "#0b3a8f"}},
+        "on-accent": {"$value": {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff"}},
+        "ok": {"$value": {"colorSpace": "srgb", "components": [0.051, 0.3608, 0.2039], "hex": "#0d5c34"}},
+        "warn": {"$value": {"colorSpace": "srgb", "components": [0.451, 0.2745, 0.0], "hex": "#734600"}},
+        "bad": {"$value": {"colorSpace": "srgb", "components": [0.6784, 0.1333, 0.1333], "hex": "#ad2222"}},
+        "focus": {"$value": {"colorSpace": "srgb", "components": [0.0824, 0.0941, 0.1294], "hex": "#151821"}}
+      },
+      "contrast-dark": {
+        "$description": "Dark pages for someone who asked the system for high contrast.",
+        "bg": {"$value": {"colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "hex": "#000000"}},
+        "surface": {"$value": {"colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "hex": "#000000"}},
+        "surface-2": {"$value": {"colorSpace": "srgb", "components": [0.149, 0.149, 0.149], "hex": "#262626"}},
+        "stroke": {"$value": {"colorSpace": "srgb", "components": [0.5804, 0.5804, 0.5804], "hex": "#949494"}},
+        "edge": {"$value": {"colorSpace": "srgb", "components": [0.5804, 0.5804, 0.5804], "hex": "#949494"}},
+        "text": {"$value": {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff"}},
+        "text-dim": {"$value": {"colorSpace": "srgb", "components": [0.8157, 0.8157, 0.8157], "hex": "#d0d0d0"}},
+        "accent": {"$value": {"colorSpace": "srgb", "components": [0.6588, 0.7843, 1.0], "hex": "#a8c8ff"}},
+        "on-accent": {"$value": {"colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "hex": "#000000"}},
+        "ok": {"$value": {"colorSpace": "srgb", "components": [0.3843, 0.8392, 0.6275], "hex": "#62d6a0"}},
+        "warn": {"$value": {"colorSpace": "srgb", "components": [0.949, 0.7412, 0.4196], "hex": "#f2bd6b"}},
+        "bad": {"$value": {"colorSpace": "srgb", "components": [0.9529, 0.5059, 0.5059], "hex": "#f38181"}},
+        "focus": {"$value": {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff"}}
+      },
+      "games-light": {
+        "$description": "Crumpet Games' light pages: the same roles, leaning to jam. What is not here is as in light.",
+        "bg": {"$value": {"colorSpace": "srgb", "components": [0.9804, 0.9647, 0.9647], "hex": "#faf6f6"}},
+        "surface": {"$value": {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff"}},
+        "surface-2": {"$value": {"colorSpace": "srgb", "components": [0.9451, 0.9098, 0.9137], "hex": "#f1e8e9"}},
+        "stroke": {"$value": {"colorSpace": "srgb", "components": [0.8902, 0.8431, 0.851], "hex": "#e3d7d9"}},
+        "edge": {"$value": {"colorSpace": "srgb", "components": [0.5255, 0.4627, 0.4784], "hex": "#86767a"}},
+        "text": {"$value": {"colorSpace": "srgb", "components": [0.1294, 0.0863, 0.098], "hex": "#211619"}},
+        "text-dim": {"$value": {"colorSpace": "srgb", "components": [0.3686, 0.298, 0.3176], "hex": "#5e4c51"}},
+        "accent": {"$value": "{colour.flavour.games.portal}"},
+        "on-accent": {"$value": {"colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff"}}
+      },
+      "games-dark": {
+        "$description": "Crumpet Games' dark pages: the same roles, leaning to jam. What is not here is as in dark.",
+        "bg": {"$value": {"colorSpace": "srgb", "components": [0.0784, 0.0627, 0.0706], "hex": "#141012"}},
+        "surface": {"$value": {"colorSpace": "srgb", "components": [0.1176, 0.0941, 0.102], "hex": "#1e181a"}},
+        "surface-2": {"$value": {"colorSpace": "srgb", "components": [0.1647, 0.1333, 0.1451], "hex": "#2a2225"}},
+        "stroke": {"$value": {"colorSpace": "srgb", "components": [0.2275, 0.1843, 0.2], "hex": "#3a2f33"}},
+        "edge": {"$value": {"colorSpace": "srgb", "components": [0.5451, 0.4824, 0.502], "hex": "#8b7b80"}},
+        "text": {"$value": {"colorSpace": "srgb", "components": [0.9647, 0.9451, 0.949], "hex": "#f6f1f2"}},
+        "text-dim": {"$value": {"colorSpace": "srgb", "components": [0.7255, 0.6706, 0.6863], "hex": "#b9abaf"}},
+        "accent": {"$value": "{colour.flavour.games.light}"},
+        "on-accent": {"$value": {"colorSpace": "srgb", "components": [0.1647, 0.0196, 0.0353], "hex": "#2a0509"}}
+      }
+    },
+    "app": {
+      "browser": {
+        "$description": "Crumpet Browser's own screens, always dark.",
+        "bg": {"$value": {"colorSpace": "srgb", "components": [0.0431, 0.0549, 0.0745], "hex": "#0b0e13"}, "$description": "Behind everything."},
+        "surface": {"$value": {"colorSpace": "srgb", "components": [0.0784, 0.098, 0.1255], "hex": "#141920"}, "$description": "Panels and boxes."},
+        "raised": {"$value": {"colorSpace": "srgb", "components": [0.1137, 0.1412, 0.1804], "hex": "#1d242e"}, "$description": "Buttons and rows."},
+        "raised-2": {"$value": {"colorSpace": "srgb", "components": [0.1569, 0.1922, 0.251], "hex": "#283140"}, "$description": "A button on something raised, and keys."},
+        "line": {"$value": {"colorSpace": "srgb", "components": [0.1686, 0.2039, 0.2549], "hex": "#2b3441"}, "$description": "Lines that divide. Too faint to mark a control."},
+        "text": {"$value": {"colorSpace": "srgb", "components": [0.9451, 0.9529, 0.9647], "hex": "#f1f3f6"}},
+        "text-2": {"$value": {"colorSpace": "srgb", "components": [0.7176, 0.749, 0.7961], "hex": "#b7bfcb"}, "$description": "Second lines."},
+        "text-3": {"$value": {"colorSpace": "srgb", "components": [0.5529, 0.5922, 0.651], "hex": "#8d97a6"}, "$description": "Hints, and the outline of a field or a switch that is off."},
+        "accent": {"$value": "{colour.flavour.browser.light}"},
+        "accent-ink": {"$value": "{colour.flavour.browser.deep}", "$description": "Words on the accent."},
+        "accent-deep": {"$value": "{colour.flavour.browser.portal}", "$description": "The accent on something light, as what is highlighted is."},
+        "switch-on": {"$value": "{colour.flavour.browser.tile}", "$description": "The track of a switch that is on, under its white knob."},
+        "switch-off": {"$value": {"colorSpace": "srgb", "components": [0.2549, 0.2941, 0.3569], "hex": "#414b5b"}, "$description": "The track of a switch that is off, under its white knob."},
+        "track": {"$value": {"colorSpace": "srgb", "components": [0.2275, 0.2706, 0.3294], "hex": "#3a4554"}, "$description": "What is left of a progress bar."},
+        "warn": {"$value": "{colour.look.dark.warn}"},
+        "danger": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.5529, 0.5216], "hex": "#ff8d85"}},
+        "focus": {"$value": "{colour.app.browser.text}", "$description": "What the remote is on turns this light."},
+        "focus-ink": {"$value": "{colour.app.browser.bg}", "$description": "Words on what is highlighted."},
+        "focus-ink-2": {"$value": {"colorSpace": "srgb", "components": [0.2314, 0.2667, 0.3216], "hex": "#3b4452"}, "$description": "Second lines on what is highlighted, and a switch that is off there."}
+      },
+      "os": {
+        "$description": "Crumpet OS's home screen, always dark. Its six accents are a choice the person makes: light for words and marks on the ground, deep for switches and progress.",
+        "ground": {"$value": {"colorSpace": "srgb", "components": [0.0431, 0.051, 0.0706], "hex": "#0b0d12"}},
+        "surface": {"$value": {"colorSpace": "srgb", "components": [0.102, 0.1216, 0.1686], "hex": "#1a1f2b"}},
+        "panel": {"$value": {"colorSpace": "srgb", "components": [0.0824, 0.102, 0.149], "hex": "#151a26"}},
+        "text": {"$value": {"colorSpace": "srgb", "components": [0.9529, 0.9569, 0.9725], "hex": "#f3f4f8"}},
+        "dim": {"$value": {"colorSpace": "srgb", "components": [0.6667, 0.698, 0.7647], "hex": "#aab2c3"}},
+        "on-light": {"$value": {"colorSpace": "srgb", "components": [0.0549, 0.0627, 0.0784], "hex": "#0e1014"}, "$description": "Words on something light."},
+        "bad": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.6157, 0.6157], "hex": "#ff9d9d"}},
+        "orange": {
+          "light": {"$value": {"colorSpace": "srgb", "components": [0.9412, 0.6275, 0.4392], "hex": "#f0a070"}},
+          "deep": {"$value": {"colorSpace": "srgb", "components": [0.851, 0.4667, 0.2431], "hex": "#d9773e"}}
+        },
+        "blue": {
+          "light": {"$value": {"colorSpace": "srgb", "components": [0.498, 0.7412, 0.9608], "hex": "#7fbdf5"}},
+          "deep": {"$value": {"colorSpace": "srgb", "components": [0.1843, 0.4549, 0.7529], "hex": "#2f74c0"}}
+        },
+        "green": {
+          "light": {"$value": {"colorSpace": "srgb", "components": [0.498, 0.8275, 0.6039], "hex": "#7fd39a"}},
+          "deep": {"$value": {"colorSpace": "srgb", "components": [0.1843, 0.5412, 0.3137], "hex": "#2f8a50"}}
+        },
+        "violet": {
+          "light": {"$value": {"colorSpace": "srgb", "components": [0.7255, 0.6353, 0.9686], "hex": "#b9a2f7"}},
+          "deep": {"$value": {"colorSpace": "srgb", "components": [0.4784, 0.3373, 0.8157], "hex": "#7a56d0"}}
+        },
+        "pink": {
+          "light": {"$value": {"colorSpace": "srgb", "components": [0.9608, 0.6039, 0.7529], "hex": "#f59ac0"}},
+          "deep": {"$value": {"colorSpace": "srgb", "components": [0.7882, 0.2667, 0.4941], "hex": "#c9447e"}}
+        },
+        "gold": {
+          "light": {"$value": {"colorSpace": "srgb", "components": [0.9333, 0.7608, 0.3529], "hex": "#eec25a"}},
+          "deep": {"$value": {"colorSpace": "srgb", "components": [0.6588, 0.4784, 0.0627], "hex": "#a87a10"}}
+        }
+      },
+      "remote": {
+        "$description": "Crumpet Remote, on the phone and on the TV, always dark. It looks as Crumpet OS does.",
+        "ground": {"$value": "{colour.app.os.ground}"},
+        "surface": {"$value": "{colour.app.os.surface}"},
+        "text": {"$value": "{colour.app.os.text}"},
+        "dim": {"$value": "{colour.app.os.dim}"},
+        "on-light": {"$value": "{colour.app.os.on-light}"},
+        "bad": {"$value": "{colour.app.os.bad}"},
+        "accent": {"$value": "{colour.app.os.orange.light}"},
+        "accent-pressed": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.7686, 0.6275], "hex": "#ffc4a0"}, "$description": "The accent while a finger is on it."},
+        "pressed": {"$value": {"colorSpace": "srgb", "components": [0.2, 0.2314, 0.3059], "hex": "#333b4e"}, "$description": "A plain button while a finger is on it."},
+        "field": {"$value": {"colorSpace": "srgb", "components": [0.0706, 0.0824, 0.1137], "hex": "#12151d"}, "$description": "Inside a box to type in."},
+        "edge": {"$value": {"colorSpace": "srgb", "components": [0.2235, 0.2549, 0.3529], "hex": "#39415a"}, "$description": "Around a box to type in."},
+        "ok": {"$value": {"colorSpace": "srgb", "components": [0.4353, 0.8275, 0.6039], "hex": "#6fd39a"}, "$description": "Connected."},
+        "away": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.8118, 0.4392], "hex": "#ffcf70"}, "$description": "Not connected."},
+        "warn": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.851, 0.6275], "hex": "#ffd9a0"}, "$description": "Words that warn."},
+        "warn-ground": {"$value": {"colorSpace": "srgb", "components": [0.2275, 0.1725, 0.0902], "hex": "#3a2c17"}, "$description": "Behind words that warn."}
+      },
+      "teacake": {
+        "$description": "Teacake's icon, a drawn teacake. It has no window of its own.",
+        "chocolate": {"$value": {"colorSpace": "srgb", "components": [0.3529, 0.2039, 0.1333], "hex": "#5a3422"}, "$description": "Its top."},
+        "shine": {"$value": {"colorSpace": "srgb", "components": [0.5412, 0.3529, 0.251], "hex": "#8a5a40"}, "$description": "The light on its top."},
+        "side": {"$value": {"colorSpace": "srgb", "components": [0.7882, 0.5412, 0.2941], "hex": "#c98a4b"}, "$description": "The biscuit from the side."},
+        "biscuit": {"$value": {"colorSpace": "srgb", "components": [0.9176, 0.7137, 0.4627], "hex": "#eab676"}, "$description": "The biscuit from above."},
+        "cream": {"$value": {"colorSpace": "srgb", "components": [1.0, 0.9569, 0.8863], "hex": "#fff4e2"}, "$description": "The play sign."}
+      }
+    }
+  },
+  "text": {
+    "$type": "dimension",
+    "$description": "Sizes of words on desk and phone.",
+    "heading": {"$value": {"value": 17, "unit": "px"}, "$description": "Headings within a page."},
+    "field": {"$value": {"value": 15, "unit": "px"}, "$description": "What is typed."},
+    "label": {"$value": {"value": 14, "unit": "px"}, "$description": "Names, labels and buttons."},
+    "body": {"$value": {"value": 13, "unit": "px"}, "$description": "Ordinary text."},
+    "small": {"$value": {"value": 12, "unit": "px"}, "$description": "Notes."},
+    "tiny": {"$value": {"value": 11, "unit": "px"}, "$description": "Fine print and chips."}
+  },
+  "corner": {
+    "$type": "dimension",
+    "small": {"$value": {"value": 8, "unit": "px"}, "$description": "Fields and small boxes."},
+    "ordinary": {"$value": {"value": 10, "unit": "px"}, "$description": "Buttons, callouts and panels."},
+    "large": {"$value": {"value": 12, "unit": "px"}, "$description": "Cards."},
+    "remote": {"$value": {"value": 16, "unit": "px"}, "$description": "Crumpet Remote's buttons."},
+    "os": {"$value": {"value": 18, "unit": "px"}, "$description": "Crumpet OS's tiles, on a 1080-line screen."}
+  },
+  "gap": {
+    "$type": "dimension",
+    "$description": "No app names its gaps yet. These are the ones Market and Kit write most often.",
+    "4": {"$value": {"value": 4, "unit": "px"}, "$description": "Inside a small mark."},
+    "6": {"$value": {"value": 6, "unit": "px"}, "$description": "Between a mark and its word."},
+    "8": {"$value": {"value": 8, "unit": "px"}, "$description": "Between things that belong together. The most used."},
+    "10": {"$value": {"value": 10, "unit": "px"}, "$description": "Inside small controls."},
+    "12": {"$value": {"value": 12, "unit": "px"}, "$description": "Inside fields and callouts; between rows."},
+    "16": {"$value": {"value": 16, "unit": "px"}, "$description": "Inside cards; from the page edge on a phone."},
+    "96": {"$value": {"value": 96, "unit": "px"}, "$description": "From the edge of a TV, on a 1080-line screen: Crumpet OS and Crumpet Market both keep this."}
+  },
+  "speed": {
+    "$type": "duration",
+    "$description": "All of these are 0 when someone asks for less motion.",
+    "glide": {"$value": {"value": 100, "unit": "ms"}, "$description": "A page or row moving under a remote: done before a held button steps again."},
+    "quick": {"$value": {"value": 110, "unit": "ms"}, "$description": "Colour and highlight."},
+    "smooth": {"$value": {"value": 220, "unit": "ms"}, "$description": "Something arriving or filling."},
+    "slow": {"$value": {"value": 380, "unit": "ms"}, "$description": "The tick when something is finished."},
+    "os-quick": {"$value": {"value": 130, "unit": "ms"}, "$description": "Crumpet OS today."},
+    "os-smooth": {"$value": {"value": 200, "unit": "ms"}, "$description": "Crumpet OS today."},
+    "os-slow": {"$value": {"value": 520, "unit": "ms"}, "$description": "Crumpet OS today."}
+  }
+}
