@@ -9,7 +9,10 @@ Crumpet's organisation-wide files on GitHub:
 - `brand/`: the organisation's pictures, drawn from the Crumpet Brand Guidelines v0.1 by
   `brand/make.py` (the Ring C, the app icons, the banner, each repository's social
   preview). `python3 brand/make.py` draws them again.
+- `brand/design.tokens.json`: the apps' colours, sizes and speeds, in one place.
+  `brand/design.py` checks them and writes each app's copy; see
+  [brand/DESIGN.md](brand/DESIGN.md).
 
 The Crumpet name, the Ring C and the app icons are Crumpet's marks: they are not under
 the code's licence. [TRADEMARKS.md](TRADEMARKS.md) says what may be done with them. The
-rest of this repository (the text, `brand/make.py`) is under CC0-1.0 ([LICENSE](LICENSE)).
+rest of this repository (the text, the design file, the scripts) is under CC0-1.0 ([LICENSE](LICENSE)).
