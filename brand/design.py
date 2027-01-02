@@ -112,14 +112,7 @@ def contrast(a, b):
     return (high + 0.05) / (low + 0.05)
 
 
-WORDS, MARKS = 4.5, 3.0  # WCAG's for words, and for controls and what shows where one is
-
-# Too faint, and known, with how much it was when the app got its copy: it may not get less. One that is mended has to
-# go from here.
-TOO_FAINT = {
-    ("colour.app.remote.edge", "colour.app.remote.ground"): 1.91,
-    ("colour.app.remote.edge", "colour.app.remote.field"): 1.8,
-}
+WORDS, MARKS, HIGH = 4.5, 3.0, 7.0  # WCAG's for words, for controls and what shows where one is, and for words at its strictest
 
 
 def pairs(design):
@@ -136,6 +129,11 @@ def pairs(design):
         # A Games look names only what differs from the ordinary one.
         named = lambda role: f"{own}.{role}" if f"{own}.{role}" in design.all else f"colour.look.{look.split('-')[-1]}.{role}"
         for ground in ("bg", "surface", "surface-2"):
+            if look.startswith("contrast"):  # what its name says: as Crumpet Kit's own test asks
+                for words in ("text", "text-dim", "accent"):
+                    yield named(words), named(ground), HIGH
+                for line in ("stroke", "edge"):
+                    yield named(line), named(ground), WORDS
             for words in ("text", "text-dim", "accent", "ok", "warn", "bad"):
                 yield named(words), named(ground), WORDS
             for mark in ("edge", "focus"):
@@ -167,7 +165,7 @@ def pairs(design):
     yield r + "warn", r + "warn-ground", WORDS
     for mark in ("ok", "away"):
         yield r + mark, r + "ground", MARKS
-    for ground in ("ground", "field"):
+    for ground in ("ground", "surface", "field"):
         yield r + "edge", r + ground, MARKS
 
 
@@ -187,9 +185,6 @@ def faults(design, text):
         return found
     for top, ground, least in pairs(design):
         is_ = contrast(design.value(top), design.value(ground))
-        if (top, ground) in TOO_FAINT and is_ >= least:
-            found.append(f"{top} on {ground} can be seen now: take it out of TOO_FAINT")
-        least = TOO_FAINT.get((top, ground), least)
         if is_ < least:
             found.append(f"{top} on {ground} is {is_:.2f} to 1, and has to be {least:g}")
     if laid_out(json.loads(text)) != text:
@@ -206,6 +201,20 @@ BROWSER_ALL = [
 ]
 REMOTE = "colour.app.remote."
 REMOTE_ALL = "ground surface pressed text dim accent accent-pressed on-light field edge ok away bad warn warn-ground".split()
+
+# A look's colours as Crumpet Kit names them, after the look's own name. Games' two have no ok, warn, bad and focus of
+# their own, and the two of high contrast take the ordinary ones, as the theme does.
+LOOK = "bg surface surface-2 stroke edge text text-dim accent on-accent".split()
+MEANINGS = "ok warn bad focus".split()
+KIT = {
+    **{f"{look}-{role}": f"colour.look.{look}.{role}" for look in ("light", "dark") for role in LOOK + MEANINGS},
+    **{f"{look}-{role}": f"colour.look.{look}.{role}" for look in ("games-light", "games-dark", "contrast-light", "contrast-dark") for role in LOOK},
+}
+KIT_SIZES = {
+    **{f"text-{n}": f"text.{n}" for n in ("tiny", "small", "body", "label", "field", "heading")},
+    **{f"corner-{n}": f"corner.{n}" for n in ("small", "ordinary", "large")},
+}
+KIT_SPEEDS = {f"speed-{n}": f"speed.{n}" for n in ("quick", "smooth", "glide", "slow")}
 
 
 def camel(name):
@@ -225,6 +234,14 @@ def remote_qml(design):
     return [f'readonly property color {qml}: "{design.value(REMOTE + n)}"' for qml, n in names.items()]
 
 
+def kit_slint(design):
+    return [
+        *(f"out property <color> {slint}: {design.value(name)};" for slint, name in KIT.items()),
+        *(f"out property <length> {slint}: {design.value(name)}px;" for slint, name in KIT_SIZES.items()),
+        *(f"out property <duration> {slint}: {design.value(name)}ms;" for slint, name in KIT_SPEEDS.items()),
+    ]
+
+
 def android(design, names):
     return [f'<color name="{n}">{design.value(path)}</color>' for n, path in names.items()]
 
@@ -240,6 +257,7 @@ COPIES = {
             lambda d: android(d, {"background": BROWSER + "bg", "accent": BROWSER + "accent", "tile": "colour.flavour.browser.tile"}),
         ),
     ],
+    "kit": [("ui/theme.slint", SLASHES, kit_slint)],
     "remote": [
         ("page/remote.css", CSS, lambda d: css(d, REMOTE, REMOTE_ALL)),
         ("page/index.html", XML, lambda d: [f'<meta name="theme-color" content="{d.value(REMOTE + "ground")}">']),
@@ -280,6 +298,10 @@ def changed(app, folder, design):
         found = BLOCK.findall(text)
         if len(found) != 1:
             raise Wrong(f"{path} has to have the two marks, crumpet-design:begin and crumpet-design:end, once: found {len(found)}")
+        # The version in the mark is the one that last changed this copy: a change to another app's colours leaves it.
+        its = re.search(r"crumpet-design:begin (\S+)", text)
+        if its and BLOCK.sub(lambda m: block(lines(design), comment, its[1], m[1]), text) == text:
+            continue
         new = BLOCK.sub(lambda m: block(lines(design), comment, design.version, m[1]), text)
         if new != text:
             yield whole, new
@@ -310,8 +332,6 @@ def main(args):
         raise Wrong("\n".join(wrong))
     if args[0] in ("check", "tidy"):
         print(f"In order: design {design.version}, {len(design.all)} values.")
-        for top, ground in sorted(TOO_FAINT):
-            print(f"Known to be too faint: {top} on {ground}.")
         return 0
     todo = list(changed(args[1], args[2], design))  # all of them first, so that a file without its marks leaves no app half done
     for path, new in todo:
@@ -319,7 +339,7 @@ def main(args):
             put(path, new)
         print("written:" if args[0] == "write" else "not the newest:", path)
     if not todo:
-        print(f"{args[1]} has design {design.version} already.")
+        print(f"{args[1]} has all of design {design.version} already.")
     return 1 if todo and args[0] == "stale" else 0
 
 
